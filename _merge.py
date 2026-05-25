@@ -3,14 +3,16 @@
 
 import csv
 import json
+import os
 import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import urlparse
 
 import requests
 
-CSV_PATH = "/Users/daniel_0220/Desktop/about_coding/jobkoreawantedsaramin/searchword_new.csv"
-RESULTS_PATH = "/Users/daniel_0220/Desktop/about_coding/jobkoreawantedsaramin/_results.json"
+BASE = os.path.dirname(os.path.abspath(__file__))
+CSV_PATH = os.path.join(BASE, "searchword.csv")
+RESULTS_PATH = os.path.join(BASE, "_results.json")
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 13_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
